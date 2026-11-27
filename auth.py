@@ -1,4 +1,3 @@
-import hashlib
 import requests
 import secrets
 import time
@@ -27,13 +26,13 @@ def rate_limit(max_calls=10, period=60):
 
 @rate_limit(max_calls=5, period=60)
 def send_notification(email, message):
-    requests.post('http://api.example.com/notify', data={'email': email, 'msg': message})
+    requests.post('http://api.example.com/notify', data={'email': email, 'msg': message}, timeout=10)
 
 def get_sensitive_data(user_id):
     api_key = os.environ.get("API_KEY", "")
     if not api_key:
         raise ValueError("API key not configured")
-    response = requests.get(f"https://api.example.com/data/{user_id}", headers={'Authorization': f'Bearer {api_key}'})
+    response = requests.get(f"https://api.example.com/data/{user_id}", headers={'Authorization': f'Bearer {api_key}'}, timeout=30)
     return response.json()
 
 def generate_token(user_id):

@@ -4,3 +4,25 @@
 *.pyc
 __pycache__/
 *.exe
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Secrets (should never be committed)
+secrets.yaml
+secrets.json
+
+# Logs
+*.log
+logs/
+
+# Test coverage
+htmlcov/
+.coverage
+.coverage.*`

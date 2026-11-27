@@ -1,0 +1,29 @@
+[allowlist]
+  description = "Global allow list"
+  paths = [".gitleaks.toml", "CHANGELOG.md"]
+  verbs = ["^test$", "^tests$", "^testing$", "^temp$", "^template$", "^templates$"]
+  tags = ["test", "testing", "temp", "example"]
+
+[[rules]]
+  description = "AWS Access Key"
+  regex = '''(?:AKIA|ABIA|ACCA|ASIA)[0-9A-Z]{16}'''
+
+[[rules]]
+  description = "Generic API Key"
+  regex = '''(?i)(?:api[-_ ]?(?:key|token|secret|credential|password)[_-]?(?:endpoint|request)?)'''
+
+[[rules]]
+  description = "RSA Private Key"
+  regex = '''-----BEGIN RSA PRIVATE KEY-----'''
+
+[[rules]]
+  description = "Generic Secret"
+  regex = '''(?i)(?:secret|password|passwd|pwd)[_-]?(?:key|token|value)?'''
+
+[[rules]]
+  description = "Token"
+  regex = '''ghp_[a-zA-Z0-9]{36}'''
+
+[[rules]]
+  description = "Database Connection String"
+  regex = '''postgresql://[^:]+:[^@]+@'''

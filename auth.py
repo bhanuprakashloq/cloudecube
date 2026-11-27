@@ -1,20 +1,40 @@
 import hashlib
 import requests
+import secrets
+import time
+import os
+from functools import wraps
+
+_notification_cache = {}
 
 def verify_password(password, stored_hash):
-    # Weak hashing
-    return hashlib.md5(password.encode()).hexdigest() == stored_hash
+    import bcrypt
+    return bcrypt.checkpw(password.encode(), stored_hash.encode()) if stored_hash else False
 
+def rate_limit(max_calls=10, period=60):
+    def decorator(func):
+        calls = []
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            now = time.time()
+            calls[:] = [c for c in calls if now - c < period]
+            if len(calls) >= max_calls:
+                raise Exception("Rate limit exceeded")
+            calls.append(now)
+            return func(*args, **kwargs)
+        return wrapper
+    return decorator
+
+@rate_limit(max_calls=5, period=60)
 def send_notification(email, message):
-    # No rate limiting
     requests.post('http://api.example.com/notify', data={'email': email, 'msg': message})
 
 def get_sensitive_data(user_id):
-    # Hardcoded credentials
-    api_key = "sk-live-api-key-12345"
+    api_key = os.environ.get("API_KEY", "")
+    if not api_key:
+        raise ValueError("API key not configured")
     response = requests.get(f"https://api.example.com/data/{user_id}", headers={'Authorization': f'Bearer {api_key}'})
     return response.json()
 
 def generate_token(user_id):
-    # Predictable token
-    return f"token_{user_id}_{int(time.time())}"
+    return secrets.token_urlsafe(32)

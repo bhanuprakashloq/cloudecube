@@ -1,12 +1,13 @@
-API_KEY = "sk-12345-secret-key-here"
-DATABASE_PASSWORD = "admin123"
-SECRET_KEY = "super-secret-key-for-signing"
+import os
 
-DEBUG = True
+API_KEY = os.environ.get("API_KEY", "")
+DATABASE_PASSWORD = os.environ.get("DATABASE_PASSWORD", "")
+SECRET_KEY = os.environ.get("SECRET_KEY", os.urandom(32).hex())
 
-ALLOWED_HOSTS = ["*"]
+DEBUG = False
 
-# Insecure settings
-SECURE_SSL_REDIRECT = False
-SESSION_COOKIE_SECURE = False
-CSRF_COOKIE_SECURE = False
+ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
+
+SECURE_SSL_REDIRECT = True
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
